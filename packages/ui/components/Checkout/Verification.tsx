@@ -1,8 +1,10 @@
 import { Box, Text, Grid, GridItem, Image, Flex } from 'ui';
 import { useShippingMethods, usePaymentMethods, useCart, getProduct } from 'shared';
 import { Address } from 'shared/entities/address';
+import { PlexoBrands } from './PlexoBrands';
 
 const _cs = getProduct()?.currencySymbol || 'U$S';
+const BP = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const _productListAreas = { base: '"a b b b" "a c d d"', sm: '"a b c d"' };
 const _productListColumns = { base: '1fr 1fr 1fr auto', sm: '10% 50% 20% 20%' };
@@ -66,14 +68,15 @@ export const Verification = ({ shippingMethod, paymentMethod, address, observati
         >
           <Flex w="7rem" h="2.5rem" alignItems="center">
             <Image
-              src={`/assets/payment-methods/${paymentMethodSelected?.id}.svg`}
+              src={`${BP}/assets/payment-methods/${paymentMethodSelected?.id}.svg`}
               alt={paymentMethodSelected?.name}
               w="7rem"
               h="2.5rem"
             />
           </Flex>
-          <Flex w="100%" alignItems="center">
+          <Flex w="100%" flexDir="column" gap="0.5rem">
             <Text fontSize="0.875rem">{paymentMethodSelected?.description}</Text>
+            {paymentMethodSelected?.id === 'PLEXO' && <PlexoBrands />}
           </Flex>
         </Flex>
       </Box>

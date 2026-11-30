@@ -1,14 +1,27 @@
-import { Box, Text, Flex, Image } from 'ui';
+import { Text, Flex, Image } from 'ui';
 import { RadioGroup, Radio } from '@chakra-ui/react';
-import { usePaymentMethods } from 'shared';
+import { usePaymentMethods, useCurrentUser } from 'shared';
+import getConfig from 'next/config';
+import { PlexoBrands } from './PlexoBrands';
 
 type PaymentMethodProps = {
   paymentMethod: string;
   handlePaymentChange: (value: string) => void;
 };
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export const PaymentMethod = ({ paymentMethod, handlePaymentChange }: PaymentMethodProps) => {
-  const paymentMethods = usePaymentMethods();
+  const allMethods = usePaymentMethods();
+  const { user } = useCurrentUser();
+  const { publicRuntimeConfig } = getConfig() || {};
+  const allowedEmail = (publicRuntimeConfig?.plexoAllowedEmail || '').toLowerCase();
+
+  // Gate de pruebas: PLEXO solo visible para el email permitido.
+  const paymentMethods = allMethods.filter(
+    m => m.id !== 'PLEXO' || (!!user?.email && user.email.toLowerCase() === allowedEmail),
+  );
+
   return (
     <>
       {' '}
@@ -39,10 +52,11 @@ export const PaymentMethod = ({ paymentMethod, handlePaymentChange }: PaymentMet
                   alignItems="center"
                 >
                   <Flex w="7rem" h="2.5rem" alignItems="center">
-                    <Image src={`/assets/payment-methods/${method.id}.svg`} alt={method.name} w="7rem" h="2.5rem" />
+                    <Image src={`${BP}/assets/payment-methods/${method.id}.svg`} alt={method.name} w="7rem" h="2.5rem" />
                   </Flex>
-                  <Flex w="100%" alignItems="center">
+                  <Flex w="100%" flexDir="column" gap="0.5rem">
                     <Text fontSize="0.875rem">{method.description}</Text>
+                    {method.id === 'PLEXO' && <PlexoBrands />}
                   </Flex>
                 </Flex>
               </Flex>

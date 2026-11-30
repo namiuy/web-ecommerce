@@ -41,7 +41,7 @@ export const Register = ({ Logo }: RegisterProps) => {
   const [citiesLoading, setCitiesLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/cities')
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/cities`)
       .then(res => res.json())
       .then(data => {
         setCitiesData(Array.isArray(data) ? data : []);

@@ -13,6 +13,7 @@ import { Checkout as CheckoutValues } from 'shared/entities/checkout';
 import { AddressSelection } from '../components/Checkout/AddressSelection';
 import { Address } from 'shared/entities/address';
 import { useRouter } from 'next/router';
+import getConfig from 'next/config';
 
 const _containerW = { base: '90%', lg: '75%' };
 const _mainGridTemplateAreas = { base: '"a" "b"', lg: '"a b"' };
@@ -54,6 +55,28 @@ export const Checkout = () => {
     if (data) {
       const items = (cart?.items || []).map((p: any) => ({ item_id: String(p.code), item_name: p.name, price: parseFloat(p.price) || 0, quantity: p.quantity }));
       trackPurchase(String((data as any)?.id || (data as any)?.order_id || ''), items, totalAmount);
+      // Métodos online (Plexo, PayPal): la orden quedó creada PENDIENTE (INI). En vez del modal
+      // de éxito, mandamos a pay (web-payments) a cobrar; al volver, /confirm marca la orden pagada.
+      if (paymentMethod === 'PLEXO' || paymentMethod === 'PAYPAL') {
+        const provider = paymentMethod === 'PAYPAL' ? 'paypal' : 'plexo';
+        const d: any = data;
+        // El OrderGUID del backend viene padded (char(40)); trim para que el proveedor no rechace
+        // la sesión por espacios en el referenceId, y para un return_url/confirm limpios.
+        const guid = String(d.orderGuid || d.order_guid || d.guid || d.order_id || d.id || '').trim();
+        const { publicRuntimeConfig } = getConfig() || {};
+        const paymentsUrl = publicRuntimeConfig?.paymentsUrl || '';
+        const store = publicRuntimeConfig?.paymentsStore || '';
+        const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+        const returnUrl = `${window.location.origin}${basePath}/confirm?order=${encodeURIComponent(guid)}`;
+        const cancelUrl = `${window.location.origin}${basePath}/checkout`;
+        const url =
+          `${paymentsUrl}/checkout?provider=${provider}&order_id=${encodeURIComponent(guid)}` +
+          `&amount=${totalAmount.toFixed(2)}&currency=USD&title=${encodeURIComponent('Compra Robotec')}` +
+          `&return_url=${encodeURIComponent(returnUrl)}&cancel_url=${encodeURIComponent(cancelUrl)}` +
+          (store ? `&store=${encodeURIComponent(store)}` : '');
+        window.location.href = url;
+        return;
+      }
       onOpen();
       setCheckoutValues(undefined);
     }
@@ -94,7 +117,7 @@ export const Checkout = () => {
           const user = lscache.get('user');
           if (user?.id) {
             // Fetch fresh user data from backend
-            const response = await fetch(`/api/users/${user.id}`);
+            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/users/${user.id}`);
             if (response.ok) {
               const userData = await response.json();
               if (userData.personId && userData.personId !== '0') {
@@ -183,9 +206,12 @@ export const Checkout = () => {
   };
 
   const handleCheckout = (paymentTransactionId?: string) => {
+    // El backend valida payment_id contra nasys.Payment (PaymentId es char(4)).
+    // El método de UI es 'PLEXO' pero el id de pago en la DB es 'PLXO'.
+    const paymentId = paymentMethod === 'PLEXO' ? 'PLXO' : paymentMethod;
     setCheckoutValues({
       shippingId: shippingMethod,
-      paymentId: paymentMethod,
+      paymentId,
       addressIdx: address,
       observation,
       paymentTransactionId,

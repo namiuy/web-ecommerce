@@ -143,6 +143,9 @@ export const firebaseSignOut = async (): Promise<void> => {
  */
 export const getCurrentUserToken = async (): Promise<string | null> => {
   const auth = getFirebaseAuth();
+  // Al cargar/recargar la app, Firebase restaura la sesión desde IndexedDB de forma
+  // asíncrona: sin esperar, currentUser es null unos ms y la request sale sin token (401).
+  await auth.authStateReady();
   const user = auth.currentUser;
 
   if (!user) {
@@ -182,6 +185,7 @@ export const onAuthStateChange = (
  */
 export const refreshUserToken = async (): Promise<string | null> => {
   const auth = getFirebaseAuth();
+  await auth.authStateReady();
   const user = auth.currentUser;
 
   if (!user) {

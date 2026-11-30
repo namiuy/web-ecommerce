@@ -257,6 +257,11 @@ const paymentMethods = [
     description: 'Debes girar a nombre de: Maria Fernanda Varela CI 1977433-7',
   },
   {
+    id: 'PLEXO',
+    name: 'Tarjeta',
+    description: 'Pagá con tus tarjetas de crédito o débito',
+  },
+  {
     id: 'PAYPAL',
     name: 'PayPal',
     description: 'Pagar con tu cuenta PayPal o tarjeta de crédito/débito',
@@ -331,6 +336,9 @@ const homeCategories =
 module.exports = {
   output: 'standalone',
   reactStrictMode: true,
+  // Servida bajo el proxy del portal (forwardea sin stripPrefix) -> basePath
+  // build-time via NEXT_PUBLIC_BASE_PATH. En Amplify (root) queda sin basePath.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   transpilePackages: ['shared', 'ui'],
   images: {
     domains: ['nami-uy.s3.sa-east-1.amazonaws.com', 'nami-tools.s3.sa-east-1.amazonaws.com'],
@@ -357,6 +365,12 @@ module.exports = {
     navbarMessage: NAVBAR_MESSAGE,
     bannerLimit: BANNER_LIMIT ? parseInt(BANNER_LIMIT) : 0,
     paypalClientId: NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
+    // pay.robotec (microservicio web-payments): handoff de Plexo por redirect.
+    paymentsUrl: process.env.NEXT_PUBLIC_PAYMENTS_URL || '',
+    // Tienda que origina el pago (ruteo del callback N:1:N en pay). Ej: robotec | clima | tools.
+    paymentsStore: process.env.NEXT_PUBLIC_PAYMENTS_STORE || '',
+    // Plexo en pruebas: solo este email ve/usa el método (gate de UI).
+    plexoAllowedEmail: process.env.NEXT_PUBLIC_PLEXO_ALLOWED_EMAIL || '',
     keys: {
       googleMapsApiKey: GOOGLE_MAP_API_KEY,
       googleGaMeasurementId: GOOGLE_GA_MEASUREMENT_ID,

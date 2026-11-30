@@ -13,7 +13,7 @@ export const AutopartStock = ({ code, productId }: AutopartStockProps) => {
 
   useEffect(() => {
     if (!code) return;
-    fetch(`/api/stocks/${encodeURIComponent(code.trim())}`)
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/stocks/${encodeURIComponent(code.trim())}`)
       .then(res => res.ok ? res.json() : null)
       .then(data => setStock(data))
       .catch(() => setStock(null))
