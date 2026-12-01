@@ -57,8 +57,8 @@ export const Checkout = () => {
       trackPurchase(String((data as any)?.id || (data as any)?.order_id || ''), items, totalAmount);
       // Métodos online (Plexo, PayPal): la orden quedó creada PENDIENTE (INI). En vez del modal
       // de éxito, mandamos a pay (web-payments) a cobrar; al volver, /confirm marca la orden pagada.
-      if (paymentMethod === 'PLEXO' || paymentMethod === 'PAYPAL') {
-        const provider = paymentMethod === 'PAYPAL' ? 'paypal' : 'plexo';
+      if (paymentMethod === 'PLXO' || paymentMethod === 'PYPL') {
+        const provider = paymentMethod === 'PYPL' ? 'paypal' : 'plexo';
         const d: any = data;
         // El OrderGUID del backend viene padded (char(40)); trim para que el proveedor no rechace
         // la sesión por espacios en el referenceId, y para un return_url/confirm limpios.

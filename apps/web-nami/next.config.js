@@ -257,12 +257,14 @@ const paymentMethods = [
     description: 'Debes girar a nombre de: Maria Fernanda Varela CI 1977433-7',
   },
   {
-    id: 'PLEXO',
+    // id = code de la DB (nasys.Payment). El storefront filtra contra /api/payments,
+    // que devuelve PLXO (Tarjeta/Plexo) y PYPL (PayPal); por eso van esos ids, no PLEXO/PAYPAL.
+    id: 'PLXO',
     name: 'Tarjeta',
     description: 'Pagá con tus tarjetas de crédito o débito',
   },
   {
-    id: 'PAYPAL',
+    id: 'PYPL',
     name: 'PayPal',
     description: 'Pagar con tu cuenta PayPal o tarjeta de crédito/débito',
   },
