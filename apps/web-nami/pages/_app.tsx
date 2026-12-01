@@ -1,40 +1,40 @@
-'use client';
-
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import Script from 'next/script';
 import { ChakraProvider } from '@chakra-ui/react';
-import { AppContextProvider } from 'shared';
+import { AppContextProvider, getKeys } from 'shared';
 import { ThemeProvider, WhatsApp } from 'ui';
+import { theme as themeClima } from '../theme/clima.theme';
+import { theme as themeElectric } from '../theme/electric.theme';
+import { theme as themeNami } from '../theme/nami.theme';
 import { theme as themeTools } from '../theme/tools.theme';
+import { theme as themeRobotec } from '../theme/robotec.theme';
 import ReactGA from 'react-ga4';
-import { createElement, useEffect, useState } from 'react';
+import { createElement, useEffect } from 'react';
+
+const themes: Record<string, Record<string, any>> = {
+  AUTOPARTS: themeNami,
+  CLIMA: themeClima,
+  TOOLS: themeTools,
+  ELECTRIC: themeElectric,
+  ROBOTEC: themeRobotec,
+};
 
 const App = ({ Component, pageProps }: AppProps) => {
-  const [faviconPath, setFaviconPath] = useState('/favicon-tools.ico');
-  const [currentTheme, setCurrentTheme] = useState(themeTools);
-  const [isRobotec, setIsRobotec] = useState(false);
+  // envId inlineado en build (NEXT_PUBLIC_ENV_ID, derivado de ID en next.config): mismo valor
+  // en server y cliente -> el theme y el favicon se resuelven en el PRIMER render, sin flash
+  // ni hydration mismatch. (Antes arrancaban en "tools" y un useEffect los cambiaba a Robotec.)
+  const envId = process.env.NEXT_PUBLIC_ENV_ID;
+  const isRobotec = envId === 'ROBOTEC';
+  const currentTheme = themes[envId] || themeTools;
+  const faviconPath = isRobotec ? '/favicon-robotec.ico' : '/favicon-tools.ico';
 
-  // Initialize Google Analytics, favicon, and theme only on client side
+  // Google Analytics: solo efecto de cliente, no afecta el render.
   useEffect(() => {
-    // Dynamically import env and theme to avoid server-side execution
-    Promise.all([
-      import('shared'),
-      import('../theme/index')
-    ]).then(([sharedModule, themeModule]) => {
-      const { googleGaMeasurementId } = sharedModule.getKeys();
-      const envId = sharedModule.getEnvId();
-
-      if (googleGaMeasurementId && !ReactGA.isInitialized) {
-        console.log('ReactGA initialized');
-        ReactGA.initialize(googleGaMeasurementId);
-      }
-
-      const favicon = envId === 'ROBOTEC' ? '/favicon-robotec.ico' : '/favicon-tools.ico';
-      setFaviconPath(favicon);
-      setCurrentTheme(themeModule.theme);
-      setIsRobotec(envId === 'ROBOTEC');
-    });
+    const { googleGaMeasurementId } = getKeys();
+    if (googleGaMeasurementId && !ReactGA.isInitialized) {
+      ReactGA.initialize(googleGaMeasurementId);
+    }
   }, []);
 
   return (

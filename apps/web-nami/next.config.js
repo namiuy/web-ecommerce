@@ -336,6 +336,11 @@ const homeCategories =
 module.exports = {
   output: 'standalone',
   reactStrictMode: true,
+  // Marca inlineada en build (identica en server y cliente) -> el theme y el favicon se
+  // resuelven en el 1er render sin flash ni hydration mismatch, aun con la pagina estatica.
+  env: {
+    NEXT_PUBLIC_ENV_ID: ID,
+  },
   // Servida bajo el proxy del portal (forwardea sin stripPrefix) -> basePath
   // build-time via NEXT_PUBLIC_BASE_PATH. En Amplify (root) queda sin basePath.
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
