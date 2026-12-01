@@ -56,7 +56,7 @@ export const PaymentMethod = ({ paymentMethod, handlePaymentChange }: PaymentMet
                   </Flex>
                   <Flex w="100%" flexDir="column" gap="0.5rem">
                     <Text fontSize="0.875rem">{method.description}</Text>
-                    {method.id === 'PLEXO' && <PlexoBrands />}
+                    {method.id === 'PLXO' && <PlexoBrands />}
                   </Flex>
                 </Flex>
               </Flex>
