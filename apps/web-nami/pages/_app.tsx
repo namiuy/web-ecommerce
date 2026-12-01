@@ -24,7 +24,7 @@ const App = ({ Component, pageProps }: AppProps) => {
   // envId inlineado en build (NEXT_PUBLIC_ENV_ID, derivado de ID en next.config): mismo valor
   // en server y cliente -> el theme y el favicon se resuelven en el PRIMER render, sin flash
   // ni hydration mismatch. (Antes arrancaban en "tools" y un useEffect los cambiaba a Robotec.)
-  const envId = process.env.NEXT_PUBLIC_ENV_ID;
+  const envId = process.env.NEXT_PUBLIC_ENV_ID ?? '';
   const isRobotec = envId === 'ROBOTEC';
   const currentTheme = themes[envId] || themeTools;
   const faviconPath = isRobotec ? '/favicon-robotec.ico' : '/favicon-tools.ico';
