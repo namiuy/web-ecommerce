@@ -13,6 +13,11 @@ export async function searchProducts(query: string, limit: number = 50, isAdmin:
   })
 }
 
+// Todos los códigos públicos (para sitemap.xml)
+export async function getPublicCodes() {
+  return apiFetch<{ total: number; codigos: string[] }>('/api/productos/codigos-publicos', { baseUrl: BASE, timeout: 15000 })
+}
+
 // Search by code
 export async function getProductByCode(code: string, isAdmin: boolean = false) {
   const endpoint = isAdmin

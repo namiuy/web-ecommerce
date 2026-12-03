@@ -1,15 +1,16 @@
 import { GetServerSideProps } from 'next';
-import { getProductTypes, searchProducts } from '../lib/services/product.service';
+import { getProductTypes, getPublicCodes, searchProducts } from '../lib/services/product.service';
 import { SITE_URL } from '../lib/seo';
 
 /**
  * Sitemap dinámico: páginas fijas + fichas de producto.
- * No hay un endpoint que liste todo el catálogo, así que se hace una búsqueda por cada tipo de producto.
+ * Usa GET /api/productos/codigos-publicos de api_autoparts_v2 (todo el catálogo público en una consulta).
+ * Si ese endpoint no responde (p. ej. todavía no desplegado), cae a una búsqueda por tipo de producto.
  * Se cachea 24 h en el CDN para no golpear el backend.
  */
 
 const STATIC_PATHS = ['/', '/productos', '/empresa', '/contacto'];
-const MAX_PRODUCTS = 20000;
+const MAX_PRODUCTS = 45000; // el límite de un sitemap es 50.000 URLs
 const PER_TYPE_LIMIT = 1000;
 
 const xmlEscape = (s: string) =>
@@ -21,7 +22,7 @@ const CONCURRENCY = 5;
 const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> =>
   Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
 
-const getProductCodes = async (): Promise<string[]> => {
+const getProductCodesBySearch = async (): Promise<string[]> => {
   const codes = new Set<string>();
   const started = Date.now();
   try {
@@ -43,6 +44,17 @@ const getProductCodes = async (): Promise<string[]> => {
     console.error('[sitemap] product listing failed', e?.message);
   }
   return Array.from(codes).slice(0, MAX_PRODUCTS);
+};
+
+const getProductCodes = async (): Promise<string[]> => {
+  try {
+    const res = await getPublicCodes();
+    const codes = (res?.codigos || []).map(c => String(c).trim()).filter(Boolean);
+    if (codes.length > 0) return Array.from(new Set(codes)).slice(0, MAX_PRODUCTS);
+  } catch (e: any) {
+    console.error('[sitemap] codigos-publicos failed, using search fallback', e?.message);
+  }
+  return getProductCodesBySearch();
 };
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
