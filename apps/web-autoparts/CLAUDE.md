@@ -67,3 +67,7 @@ Requiere api_autoparts_v2 en 8084 y api_ecommerce en 8000.
 - Stock: usuarios normales ven tilde/teléfono, sellers ven cantidad por sucursal
 - NavBar tiene `disableCategoriesPopover={true}` — no muestra dropdown de categorías
 - Theme depende de `ID=AUTOPARTS` — sin ella, no hay colores/estilos
+
+## SEO / visibilidad en IA
+
+Ver `docs/SEO-IA.md` (en la raíz del monorepo `web`): qué se hizo, cómo publicarlo y pendientes. Datos del negocio y JSON-LD en `lib/seo.ts`. Las fichas de producto usan `getServerSideProps`: no volver a cargarlas solo en el cliente.
