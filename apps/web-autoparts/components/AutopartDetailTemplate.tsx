@@ -216,6 +216,7 @@ const Applications = ({ applications }: { applications: any[] }) => {
                   )}
                   <Text w={{ base: '100%', md: hasYearRange ? '55%' : '75%' }}>
                     {app.name || app.model || ''}
+                    {app.engine ? ` – ${app.engine}` : ''}
                   </Text>
                 </Flex>
               </Box>

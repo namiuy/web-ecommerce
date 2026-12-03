@@ -129,11 +129,15 @@ export type ProductSeo = {
 
 export const productTitle = (p: ProductSeo) => `${p.name || p.category} – código ${p.id} | ${BUSINESS_NAME}`
 
+const vehicleLabel = (a: ProductSeo['applications'][number]) => [a.brand, a.name, a.year].filter(Boolean).join(' ')
+
 export const productDescription = (p: ProductSeo) => {
-  const app = p.applications[0]
-  const vehicle = app ? [app.brand, app.name, app.year, app.engine].filter(Boolean).join(' ') : p.vehicleBrand
+  const labels = Array.from(new Set(p.applications.map(vehicleLabel).filter(Boolean)))
+  let vehicles = labels.slice(0, 3).join(', ')
+  if (labels.length > 3) vehicles += ` y ${labels.length - 3} vehículos más`
+  if (!vehicles) vehicles = p.vehicleBrand
   const parts = [
-    `${p.category || 'Repuesto'}${vehicle ? ` para ${vehicle}` : ''}`,
+    `${p.category || 'Repuesto'}${vehicles ? ` para ${vehicles}` : ''}`,
     `código ${p.id}`,
     p.price > 0 ? `precio $ ${Math.round(p.price).toLocaleString('es-UY')} IVA incluido` : '',
     'Nami Autopartes, Montevideo. Envíos a todo Uruguay.',

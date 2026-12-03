@@ -31,9 +31,22 @@ export function mapAutopartToProduct(raw: any) {
   if (width) specifications.push({ name: 'Ancho', value: width })
   if (system) specifications.push({ name: 'Sistema', value: system })
 
-  // Build application from vehicle info
+  // Aplicaciones: todos los vehículos compatibles (raw.vehicles) o, si la API es vieja, el de la primera fila
   const applications: any[] = []
-  if (vehicleBrand || vehicleName) {
+  const vehicles: any[] = Array.isArray(raw.vehicles) ? raw.vehicles : []
+  if (vehicles.length > 0) {
+    for (const v of vehicles) {
+      const b = (v.brand || '').trim()
+      const n = (v.name || '').trim()
+      if (!b && !n) continue
+      applications.push({
+        brand: { id: b, name: b },
+        name: n,
+        year_range: (v.year || '').trim(),
+        engine: (v.engine || '').trim(),
+      })
+    }
+  } else if (vehicleBrand || vehicleName) {
     applications.push({
       brand: { id: vehicleBrand, name: vehicleBrand },
       name: vehicleName.trim(),
