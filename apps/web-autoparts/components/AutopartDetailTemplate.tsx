@@ -66,6 +66,8 @@ type AutopartAction = 'add_to_cart' | 'quote_request' | 'whatsapp_request';
 type AutopartDetailTemplateProps = {
   id: string;
   actions: AutopartAction[];
+  /** Producto ya cargado en el servidor (getServerSideProps) para que el HTML inicial tenga el contenido. */
+  initialData?: Autopart;
 };
 
 const getAction = (action: AutopartAction, props: AutopartActionProps, autopart: Autopart) => {
@@ -271,15 +273,19 @@ const Dimensions = ({ products }: { products: any[] }) => {
   );
 };
 
-export const AutopartDetailTemplate = ({ id, actions = [] }: AutopartDetailTemplateProps) => {
+export const AutopartDetailTemplate = ({ id, actions = [], initialData }: AutopartDetailTemplateProps) => {
   const router = useRouter();
   const imageDisclosure = useDisclosure();
   const isMobile = useBreakpointValue({ base: true, sm: false });
 
-  const { isLoading, error, data } = useAutopartGet(id);
+  const request = useAutopartGet(id);
+  // Si el servidor ya trajo el producto, se muestra de inmediato; el fetch del cliente lo actualiza (stock, etc.).
+  const data = request.data || initialData;
+  const isLoading = request.isLoading && !initialData;
+  const error = initialData ? undefined : request.error;
 
   const [quantity, setQuantity] = useState(1);
-  const [mainImageUrl, setMainImageUrl] = useState<string>('');
+  const [mainImageUrl, setMainImageUrl] = useState<string>(initialData?.image_url || '');
   const [stockAvailability, setStockAvailability] = useState<string>('CO');
 
   const shouldUseMultimedias = data?.multimedias !== undefined && data?.multimedias?.length > 0;

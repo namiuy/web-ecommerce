@@ -1,6 +1,7 @@
 import { Head, Container, Box, GaPage } from 'ui';
 import { NavBar, Footer, Title, Paragraph } from '../components';
 import { NextPage } from 'next';
+import { absoluteUrl, breadcrumbJsonLd } from '../lib/seo';
 
 const _backgroundColor = 'brand.productDetail.backgroundColor';
 
@@ -15,7 +16,12 @@ const CompanyPage: NextPage = () => {
     <GaPage page="Company">
       <>
         <Box bg={_backgroundColor}>
-          <Head />
+          <Head
+            title="Historia de Nami Autopartes | Empresa familiar desde 1986 en Montevideo"
+            description="Nami nació como distribuidora de Radiadores El Imán (Luis Panasco S.A.) y desde 1986 vende y repara radiadores, aire acondicionado y repuestos de enfriamiento en Montevideo."
+            canonical={absoluteUrl('/empresa')}
+            jsonLd={breadcrumbJsonLd([{ name: 'Inicio', path: '/' }, { name: 'Empresa', path: '/empresa' }])}
+          />
           <NavBar />
           <Container maxW={_containerSize} p={_containerPadding} mt={_containerMarginTop} boxShadow={_boxShadow} bg="white">
             <Title>Nuestra historia</Title>

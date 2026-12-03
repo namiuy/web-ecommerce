@@ -1,0 +1,38 @@
+# Nami Autopartes
+
+> Empresa familiar uruguaya, en Montevideo desde 1986. Vende y repara repuestos de sistemas de enfriamiento y aire acondicionado para vehículos livianos y pesados, con envíos a todo Uruguay. Precios en pesos uruguayos, IVA incluido.
+
+## Qué vende
+- Radiadores de agua y de aceite, intercoolers
+- Condensadores y compresores de aire acondicionado
+- Electroventiladores, viscosos, bombas de agua
+- Insumos de inyección electrónica
+- Herramientas de diagnóstico y equipamiento para talleres
+- Representantes y distribuidores de Behr, Valeo, Visconde y Delphi, entre otras marcas
+
+## Servicios
+- Reparación y mantenimiento de radiadores y sistemas de enfriamiento
+- Instalación de aire acondicionado en vehículos 0 km y reparación de equipos
+- Postventa de equipamiento para talleres (elevadores, scanners, balanceadoras, alineadoras)
+
+## Locales (lunes a viernes 8:00–12:30 y 13:30–18:00)
+- Bvar. Artigas 3397 casi Gral. Flores, Montevideo. Tel. 2200 1350 / 2203 4381. WhatsApp 098 829 026
+- Cerro Largo 1518 esq. Piedra Alta, Montevideo. Tel. 2402 0922 / 2402 0031. WhatsApp 091 033 282
+- Correo: ventas@nami.com.uy
+
+## Envíos
+- Montevideo y Área Metropolitana: a domicilio
+- Interior: por la empresa de transporte que indique el cliente
+
+## Páginas principales
+- [Inicio](https://www.nami.com.uy/): qué hacemos, locales y preguntas frecuentes
+- [Productos](https://www.nami.com.uy/productos): buscador por texto, código, o tipo de producto + marca + modelo del vehículo
+- Fichas de producto: https://www.nami.com.uy/productos/{código} (aplicación por vehículo, precio, stock)
+- [Empresa](https://www.nami.com.uy/empresa): historia
+- [Contacto](https://www.nami.com.uy/contacto)
+- [Sitemap](https://www.nami.com.uy/sitemap.xml)
+
+## Otros sitios del grupo
+- Herramientas para talleres: https://herramientas.nami.com.uy
+- Climatización: https://clima.nami.com.uy
+- Auto eléctrico: https://electrico.nami.com.uy

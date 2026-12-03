@@ -5,6 +5,14 @@ import { AutopartsTemplate } from '../../components/AutopartsTemplate';
 import { NavBar } from '../../components';
 import { getAutopartPropsFromRouter } from 'shared';
 import { BusquedaTotalSearch } from '../../components/busqueda-total';
+import { absoluteUrl } from '../../lib/seo';
+
+const SEO = {
+  title: 'Buscar repuestos de radiadores y aire acondicionado por vehículo | Nami Autopartes',
+  description:
+    'Buscá radiadores, condensadores, compresores, intercoolers y más por texto, código o marca y modelo de tu vehículo. Precios con IVA y envíos a todo Uruguay.',
+  canonical: absoluteUrl('/productos'),
+};
 
 const AutopartsPage: NextPage = () => {
   const { query, isReady } = useRouter();
@@ -12,7 +20,7 @@ const AutopartsPage: NextPage = () => {
   if (!isReady) {
     return (
       <>
-        <Head />
+        <Head {...SEO} />
         <NavBar />
       </>
     );
@@ -23,7 +31,7 @@ const AutopartsPage: NextPage = () => {
 
   return (
     <>
-      <Head />
+      <Head {...SEO} />
       <NavBar />
       {hasDimsParams ? <AutopartsTemplate {...props} /> : <BusquedaTotalSearch />}
     </>
