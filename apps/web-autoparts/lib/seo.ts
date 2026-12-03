@@ -5,7 +5,7 @@ import getConfig from 'next/config'
  * Todo lo que se dice del negocio sale de pages/empresa.tsx y de next.config.js (branches, redes).
  */
 
-export const SITE_URL = (process.env.SITE_URL || 'https://www.nami.com.uy').replace(/\/$/, '')
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nami.com.uy').replace(/\/$/, '')
 
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 
