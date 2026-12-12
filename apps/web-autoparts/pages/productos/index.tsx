@@ -4,8 +4,13 @@ import { Head } from 'ui';
 import { AutopartsTemplate } from '../../components/AutopartsTemplate';
 import { NavBar } from '../../components';
 import { getAutopartPropsFromRouter } from 'shared';
-import { BusquedaTotalSearch } from '../../components/busqueda-total';
+import dynamic from 'next/dynamic';
 import { absoluteUrl } from '../../lib/seo';
+
+const BusquedaTotalSearch = dynamic(
+  () => import('../../components/busqueda-total').then(m => m.BusquedaTotalSearch),
+  { ssr: false }
+);
 
 const SEO = {
   title: 'Buscar repuestos de radiadores y aire acondicionado por vehículo | Nami Autopartes',
