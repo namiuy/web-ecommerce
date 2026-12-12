@@ -2,6 +2,12 @@ import lscache from 'lscache';
 
 type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
+// Bajo el proxy del portal la app corre con basePath; los fetch del browser NO lo
+// aplican solos. Prefijamos las rutas relativas (/api/...) con NEXT_PUBLIC_BASE_PATH
+// (vacío fuera del proxy -> sin cambio). URLs absolutas (http...) quedan intactas.
+export const apiPath = (url: string): string =>
+  url.startsWith('/') && !url.startsWith('//') ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${url}` : url;
+
 const refreshToken = async (): Promise<string | null> => {
   try {
     const { getCurrentUserToken } = await import('../services/firebase');
@@ -48,22 +54,22 @@ const handleResponse = async <T>(res: Response): Promise<T> => {
 };
 
 export const get = async <T>(url: string, init?: RequestInit, withAuth?: boolean): Promise<T> => {
-  const res = await fetch(url, await getRequestInit('GET', init, withAuth));
+  const res = await fetch(apiPath(url), await getRequestInit('GET', init, withAuth));
   return handleResponse<T>(res);
 };
 
 export const post = async <T>(url: string, init?: RequestInit, withAuth?: boolean): Promise<T> => {
-  const res = await fetch(url, await getRequestInit('POST', init, withAuth));
+  const res = await fetch(apiPath(url), await getRequestInit('POST', init, withAuth));
   return handleResponse<T>(res);
 };
 
 export const put = async <T>(url: string, init?: RequestInit, withAuth?: boolean): Promise<T> => {
-  const res = await fetch(url, await getRequestInit('PUT', init, withAuth));
+  const res = await fetch(apiPath(url), await getRequestInit('PUT', init, withAuth));
   return handleResponse<T>(res);
 };
 
 export const del = async <T>(url: string, init?: RequestInit, withAuth?: boolean): Promise<T> => {
-  const res = await fetch(url, await getRequestInit('DELETE', init, withAuth));
+  const res = await fetch(apiPath(url), await getRequestInit('DELETE', init, withAuth));
   return handleResponse<T>(res);
 };
 
@@ -77,7 +83,7 @@ export const postFormData = async <T>(url: string, formData: FormData, withAuth?
       : {}),
   };
 
-  const res = await fetch(url, {
+  const res = await fetch(apiPath(url), {
     method: 'POST',
     headers,
     body: formData,

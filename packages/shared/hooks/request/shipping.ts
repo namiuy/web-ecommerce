@@ -7,7 +7,7 @@ export const useShippingMethods = (): ShippingMethod[] => {
   const [methods, setMethods] = useState<ShippingMethod[]>(configMethods);
 
   useEffect(() => {
-    fetch('/api/shipping')
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/shipping`)
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {

@@ -257,7 +257,14 @@ const paymentMethods = [
     description: 'Debes girar a nombre de: Maria Fernanda Varela CI 1977433-7',
   },
   {
-    id: 'PAYPAL',
+    // id = code de la DB (nasys.Payment). El storefront filtra contra /api/payments,
+    // que devuelve PLXO (Tarjeta/Plexo) y PYPL (PayPal); por eso van esos ids, no PLEXO/PAYPAL.
+    id: 'PLXO',
+    name: 'Tarjeta',
+    description: 'Pagá con tus tarjetas de crédito o débito',
+  },
+  {
+    id: 'PYPL',
     name: 'PayPal',
     description: 'Pagar con tu cuenta PayPal o tarjeta de crédito/débito',
   },
@@ -331,6 +338,14 @@ const homeCategories =
 module.exports = {
   output: 'standalone',
   reactStrictMode: true,
+  // Marca inlineada en build (identica en server y cliente) -> el theme y el favicon se
+  // resuelven en el 1er render sin flash ni hydration mismatch, aun con la pagina estatica.
+  env: {
+    NEXT_PUBLIC_ENV_ID: ID,
+  },
+  // Servida bajo el proxy del portal (forwardea sin stripPrefix) -> basePath
+  // build-time via NEXT_PUBLIC_BASE_PATH. En Amplify (root) queda sin basePath.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   transpilePackages: ['shared', 'ui'],
   images: {
     domains: ['nami-uy.s3.sa-east-1.amazonaws.com', 'nami-tools.s3.sa-east-1.amazonaws.com'],
@@ -357,6 +372,12 @@ module.exports = {
     navbarMessage: NAVBAR_MESSAGE,
     bannerLimit: BANNER_LIMIT ? parseInt(BANNER_LIMIT) : 0,
     paypalClientId: NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
+    // pay.robotec (microservicio web-payments): handoff de Plexo por redirect.
+    paymentsUrl: process.env.NEXT_PUBLIC_PAYMENTS_URL || '',
+    // Tienda que origina el pago (ruteo del callback N:1:N en pay). Ej: robotec | clima | tools.
+    paymentsStore: process.env.NEXT_PUBLIC_PAYMENTS_STORE || '',
+    // Plexo en pruebas: solo este email ve/usa el método (gate de UI).
+    plexoAllowedEmail: process.env.NEXT_PUBLIC_PLEXO_ALLOWED_EMAIL || '',
     keys: {
       googleMapsApiKey: GOOGLE_MAP_API_KEY,
       googleGaMeasurementId: GOOGLE_GA_MEASUREMENT_ID,

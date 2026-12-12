@@ -24,9 +24,12 @@ const colors: Record<Status, BoxProps> = {
 };
 
 export const OrderStatus = ({ orderId, status, isEdit }: StatusProps) => {
+  // La API manda la clave ('APPROVED_PAYMENT'); el enum Status la mapea a su label ES ('Pago aprobado').
+  const label = (Status[status as unknown as keyof typeof Status] ?? status) as Status;
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<Status | null>(null);
-  const [tempStatus, setTempStatus] = useState<Status>(status);
+  const [tempStatus, setTempStatus] = useState<Status>(label);
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedStatus(e.target.value as Status);

@@ -52,5 +52,7 @@ export async function checkout(
     },
     token,
   })
-  return response.order
+  // El backend devuelve {order:{...}} o bien {orderId, orderGuid} plano; soportamos ambos
+  // para quedarnos con la orden (y su guid) en cualquier caso.
+  return response.order ?? response
 }

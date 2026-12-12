@@ -34,6 +34,8 @@ export type Dashboard = {
 export type Realtime = { activeUsers: number; byDevice: BarRow[]; topEvents: BarRow[] } | null;
 
 const SEARCH_COLORS = ['#4c8dff', '#a06bff', '#f6c343', '#38c172'];
+// payment_type (id del metodo, apps/web-nami/next.config.js) -> nombre legible para la TV
+const PAY_LABELS: Record<string, string> = { PLEXO: 'Plexo', PAYPAL: 'PayPal', SADE: 'Santander', ITDE: 'Itaú', ABGI: 'Abitab' };
 
 const mock: Dashboard = {
   source: 'mock', rangeKey: '28d', range: 'Ultimos 28 dias', property: 'G-YB07PJR6WK',
@@ -127,7 +129,7 @@ export async function getDashboardData(rangeKey: RangeKey = '28d'): Promise<Dash
       ],
       revenue: rev,
       activity: act,
-      paymentMix: payMix.length ? payMix.map((p, i) => ({ label: p.label, value: p.value, tone: (['blue', 'violet', 'ok', 'bad'] as const)[i % 4] })) : [],
+      paymentMix: payMix.length ? payMix.map((p, i) => ({ label: PAY_LABELS[p.label] || p.label, value: p.value, tone: (['blue', 'violet', 'ok', 'bad'] as const)[i % 4] })) : [],
       channels: channels.length ? channels.map((p, i) => ({ label: p.label, value: p.value, tone: (['blue', 'violet', 'ok', 'bad'] as const)[i % 4] })) : [],
       topSearches: searches,
       noResults: noRes.map(r => ({ ...r, tone: 'bad' as const })),

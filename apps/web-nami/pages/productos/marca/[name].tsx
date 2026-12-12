@@ -18,7 +18,7 @@ const BrandPage: NextPage = () => {
 
     const brandName = decodeURIComponent(rawName).trim().toLowerCase();
 
-    fetch('/api/brands')
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/brands`)
       .then(res => res.json())
       .then(brands => {
         const list = Array.isArray(brands) ? brands : (brands?.data || []);

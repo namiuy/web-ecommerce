@@ -42,7 +42,7 @@ export const uploadFile = async ({
       }
     } catch {}
 
-    const res = await fetch(`/api/files/${path}/upload`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/api/files/${path}/upload`, {
       method: 'POST',
       headers,
       body: formData,

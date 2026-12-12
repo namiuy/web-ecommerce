@@ -57,6 +57,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:1fr 1fr}
+.search-row{grid-template-columns:repeat(4,1fr)}
 .cols-2-1{grid-template-columns:2fr 1fr}
 .sec-t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:30px 0 12px}
 
@@ -146,4 +147,4 @@ body.tv .search-row .chart{height:115px}
 .login-card button:disabled{opacity:.5;cursor:default}
 .login-err{color:var(--bad);font-size:12px;margin:0}
 
-@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2,.cols-2-1{grid-template-columns:1fr}}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.search-row{grid-template-columns:1fr}.g2,.cols-2-1{grid-template-columns:1fr}}
