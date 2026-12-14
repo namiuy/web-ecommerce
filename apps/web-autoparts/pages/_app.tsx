@@ -15,6 +15,7 @@ const ViriatoAvatar = dynamic(
         'products-api': 'https://api-autoparts-v2.nami.com.uy',
         'product-base': '/productos/',
         whatsapp: '59891033282',
+        voice: 'off',
       })}
     </>
   )),
