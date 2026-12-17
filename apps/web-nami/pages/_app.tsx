@@ -57,6 +57,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                   'products-api': 'https://api-ecommerce.robotec.com.uy',
                   'product-base': '/productos/',
                   whatsapp: '59899263226',
+                  voice: 'off',
                   // canción del Carpincho Viajero en la principal, hasta que empiecen a usar el asistente
                   'music-src': '/carpincho-viajero.mp3',
                   'music-pages': '/',
