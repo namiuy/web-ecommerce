@@ -3,9 +3,12 @@ import { Button, Skeleton } from 'ui';
 import { BiSolidShoppingBag } from 'react-icons/bi';
 import { useCart, trackAddToCart } from 'shared';
 import { ProductActionProps } from '../templates/ProductDetail';
+import lscache from 'lscache';
+import { useRouter } from 'next/router';
 
 export const AddToCartButton = ({ isLoading, product, quantity }: ProductActionProps) => {
   const toast = useToast();
+  const router = useRouter();
 
   const onError = (error: string) => {
     if (error == 'Stock Insuficiente') {
@@ -29,6 +32,19 @@ export const AddToCartButton = ({ isLoading, product, quantity }: ProductActionP
   const { addToCart, isLoading: isLoadingAdd } = useCart({ onError });
 
   const handleAddToCart = () => {
+    const isLoggedIn = !!lscache.get('user')?.id;
+    if (!isLoggedIn) {
+      toast({
+        title: 'Inicia sesion para agregar al carrito',
+        description: 'Necesitas una cuenta para comprar',
+        status: 'info',
+        duration: 4000,
+        isClosable: true,
+      });
+      sessionStorage.setItem('redirectAfterLogin', router.asPath);
+      router.push('/iniciar');
+      return;
+    }
     addToCart(product!!.id, quantity!!);
     trackAddToCart({ item_id: String(product!!.id), item_name: product?.name, price: product?.price, quantity: quantity!! });
   };
